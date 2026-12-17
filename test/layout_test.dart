@@ -87,7 +87,7 @@ void main() {
         await tester.tap(find.text('Copier le résultat'));
         await tester.pump(const Duration(milliseconds: 300));
         expect(platformCalls, contains('Clipboard.setData'));
-        expect(find.text('Résultat copié.'), findsOneWidget);
+        expect(find.textContaining('Copié : '), findsOneWidget);
 
         expect(tester.takeException(), isNull);
       });

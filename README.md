@@ -9,7 +9,7 @@ Convertisseur de devises pour Android, pensé pour Haïti : la gourde et les mon
 - Convertit entre 10 devises : dollar américain, gourde, euro, dollar canadien, peso dominicain, real brésilien, peso mexicain, livre sterling, franc CFA d'Afrique centrale et franc CFA d'Afrique de l'Ouest.
 - Télécharge les taux du jour et les garde sur le téléphone. Hors ligne, l'app utilise les derniers taux téléchargés et affiche leur date.
 - Au tout premier lancement sans connexion, elle utilise des taux indicatifs intégrés et le signale clairement à l'écran.
-- Copie la conversion en un geste, avec la date des taux, pour l'envoyer à quelqu'un.
+- Copie le montant converti en un geste, sous forme de nombre simple (par exemple `162500.00`), prêt à coller dans une calculatrice ou un champ de montant.
 - Mode sombre, présentation au premier lancement.
 
 ## Limites à connaître
@@ -34,7 +34,7 @@ lib/
   data/rates.dart           téléchargement, validation et cache des taux
   data/settings.dart        préférences (mode sombre, présentation vue)
   ui/                       écrans et composants
-test/                       53 tests : calculs, taux, écrans, affichage sur petits écrans
+test/                       54 tests : calculs, taux, écrans, affichage sur petits écrans
 ```
 
 La logique de conversion et la gestion des taux ne dépendent pas de l'interface, ce qui permet de les tester sans téléphone.

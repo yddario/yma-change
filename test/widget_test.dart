@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -62,6 +63,29 @@ void main() {
     await tester.tap(find.byTooltip('Inverser les devises'));
     await tester.pump();
     expect(textOf(tester, ConverterScreen.resultKey), '9.62');
+  });
+
+  testWidgets('copier ne copie que le montant converti', (tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{'onboarding_done': true});
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await tester.pumpWidget(ChangeApp(repository: repoWith(online), showAds: false));
+    await tester.pumpAndSettle();
+
+    await typeKeys(tester, '1250');
+    await tester.ensureVisible(find.text('Copier le résultat'));
+    await tester.tap(find.text('Copier le résultat'));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Un seul nombre, sans le montant saisi, sans espaces ni devise.
+    expect(copied, '162500.00');
+    expect(find.text('Copié : 162500.00 HTG'), findsOneWidget);
   });
 
   testWidgets('hors ligne au premier lancement : taux indicatifs signalés', (tester) async {

@@ -29,7 +29,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'Même sans internet',
       'Les derniers taux téléchargés restent sur votre téléphone. L’app indique toujours leur date.',
     ),
-    _Page(Icons.copy_rounded, 'Partagez le résultat', 'Copiez la conversion en un geste pour l’envoyer à vos proches.'),
+    _Page(
+      Icons.copy_rounded,
+      'Copiez le résultat',
+      'Le montant converti se copie en un geste, prêt à coller où vous voulez.',
+    ),
   ];
 
   final PageController _controller = PageController();

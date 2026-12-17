@@ -96,10 +96,12 @@ class _ConverterScreenState extends State<ConverterScreen> {
   Future<void> _copyResult() async {
     final result = _result;
     if (result == null) return;
-    final rateNote = _snapshot.origin == RatesOrigin.fallback ? 'taux indicatif' : 'taux du $_ratesDateLabel';
-    final text = '${formatInput(_input)} $_from = ${formatAmount(result)} $_to ($rateNote)';
+    // Seul le montant converti est copié, sans espaces ni devise : collé dans une calculatrice
+    // ou un champ de montant, il reste un seul nombre lisible.
+    final text = result.toStringAsFixed(2);
     await Clipboard.setData(ClipboardData(text: text));
-    _showMessage('Résultat copié.');
+    if (!mounted) return;
+    _showMessage('Copié : $text $_to');
   }
 
   void _showMessage(String text) {
