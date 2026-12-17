@@ -1,0 +1,26 @@
+# Règles d'analyse : lints recommandés par Flutter, plus quelques règles strictes.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # package:flutter/material.dart est marqué obsolète depuis Flutter 3.47 au profit de
+    # package:material_ui ; on le garde pour rester compatible avec les versions précédentes.
+    deprecated_member_use: ignore
+
+linter:
+  rules:
+    - always_declare_return_types
+    - prefer_final_locals
+    - prefer_single_quotes
+    - unawaited_futures
+    - use_build_context_synchronously
+
+# Largeur de ligne commune à l'éditeur, à dart format et à la CI.
+formatter:
+  page_width: 120
