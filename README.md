@@ -4,6 +4,14 @@ Convertisseur de devises pour Android, pensé pour Haïti : la gourde et les mon
 
 *English summary below.*
 
+## Captures d'écran
+
+| Accueil | Conversion | Choix de la devise | Mode sombre |
+|---|---|---|---|
+| <img src="docs/captures/1-accueil.png" width="200" alt="Écran d'accueil"> | <img src="docs/captures/2-conversion.png" width="200" alt="Conversion de 250 dollars en gourdes"> | <img src="docs/captures/3-devises.png" width="200" alt="Liste des devises"> | <img src="docs/captures/4-mode-sombre.png" width="200" alt="Conversion d'euros en gourdes en mode sombre"> |
+
+Les taux visibles sur ces captures sont des valeurs d'exemple, pas des taux réels.
+
 ## Ce que fait l'application
 
 - Convertit entre 10 devises : dollar américain, gourde, euro, dollar canadien, peso dominicain, real brésilien, peso mexicain, livre sterling, franc CFA d'Afrique centrale et franc CFA d'Afrique de l'Ouest.
